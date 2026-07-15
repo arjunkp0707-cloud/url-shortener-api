@@ -1,92 +1,77 @@
-📌 URL Shortener API
+📌 URL Shortener API (Python)
 
-A simple and efficient URL shortener API built to convert long URLs into short, shareable links.
+A simple URL shortener built using Python that converts long URLs into short, shareable links and redirects users.
 
 🚀 Features
 🔗 Shorten long URLs
-📥 Redirect to original URL
-⚡ Fast and lightweight
-🌐 REST API based
-🧩 Easy to integrate
-🛠️ Tech Stack
-Backend: Node.js / Express (adjust if different)
-Database: MongoDB (or your DB)
-Hosting: (optional – add later)
+🔁 Redirect to original URL
+⚡ Lightweight and fast
+🐍 Pure Python implementation
 📂 Project Structure
 url-shortener-api/
-│── controllers/
-│── models/
-│── routes/
-│── config/
-│── app.js
-│── package.json
+│── app.py        # Main application
+│── urls.py       # URL logic (if exists)
+│── utils.py      # Helper functions (optional)
+│── data.json     # Storage (if used)
+│── requirements.txt
+│── README.md
+
+(Adjust filenames if yours are slightly different)
+
 ⚙️ Installation
-
-Clone the repository:
-
+1. Clone the repository
 git clone https://github.com/arjunkp0707-cloud/url-shortener-api.git
 cd url-shortener-api
+2. Create virtual environment (recommended)
+python -m venv venv
+venv\Scripts\activate   # Windows
+3. Install dependencies
+pip install -r requirements.txt
 
-Install dependencies:
+(If you don’t have requirements.txt, skip this)
 
-npm install
 ▶️ Run the Project
-npm start
-
-or (for development):
-
-npm run dev
-📡 API Endpoints
+python app.py
+📡 API Usage
 🔹 Shorten URL
+
 POST /shorten
 
-Request Body:
-
+Request:
 {
   "url": "https://example.com"
 }
-
 Response:
-
 {
-  "shortUrl": "http://localhost:5000/abc123"
+  "short_url": "http://localhost:5000/abc123"
 }
 🔹 Redirect
-GET /:code
 
-➡️ Redirects to original URL
+GET /<short_code>
+
+➡️ Redirects to the original URL
 
 🧪 Example
 
 Input:
 
-https://very-long-url-example.com/page
+https://google.com
 
 Output:
 
 http://localhost:5000/xYz12
-🔐 Environment Variables
+🗄️ Storage
 
-Create a .env file:
+Depending on your implementation:
 
-PORT=5000
-MONGO_URI=your_mongodb_connection
-BASE_URL=http://localhost:5000
-📦 Deployment
-
-You can deploy on:
-
-Render
-Railway
-Vercel (for serverless)
-AWS / DigitalOcean
-🤝 Contributing
-
-Pull requests are welcome. For major changes, open an issue first.
-
-📄 License
-
-This project is licensed under the MIT License.
-
+JSON file (local storage)
+Dictionary (in-memory)
+SQLite (if used)
+⚠️ Notes
+Data may not persist if using in-memory storage
+Ensure valid URLs before shortening
+Port may vary (default: 5000)
 👤 Author
-GitHub: arjunkp0707-cloud
+
+Arjun KP
+GitHub: https://github.com/arjunkp0707-cloud
